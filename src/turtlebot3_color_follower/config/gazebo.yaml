@@ -1,0 +1,4 @@
+# /clock defaults to 10 Hz, too coarse to time 30 Hz images.
+gazebo:
+  ros__parameters:
+    publish_rate: 200.0

@@ -1,22 +1,38 @@
 color_detector_node:
   ros__parameters:
-    image_topic:        /camera/image_raw
-    target_color:       red
-    min_area:           800.0
-    min_circularity:    0.60
-    smoothing_alpha:    0.5
-    show_debug_window:  false
+    use_sim_time: true
+    image_topic: /camera/image_raw
+    target_color: red
+    min_area: 800.0            # px
+    min_circularity: 0.60
+    debug_rate: 10.0           # Hz, only when somebody subscribes
+    show_debug_window: false
+    image_timeout: 5.0         # s wall; exit and be restarted if the camera goes silent
 
-smc_motion_controller_node:
+visual_servo_node:
   ros__parameters:
-    cmd_vel_topic:        /cmd_vel
-    search_angular_speed: 0.3
-    linear_speed:         0.06
-    max_angular_speed:    0.6
-    center_tolerance:     0.08
-    max_area_threshold:   0.008
-    lost_timeout:         1.5
-    smc_lambda:  1.5
-    smc_k_s:     0.5
-    smc_k_eq:    0.3
-    smc_phi:     0.1
+    use_sim_time: true
+    cmd_vel_topic: /cmd_vel
+    publish_rate: 30.0
+    controller: smc            # p | pd | smc
+    max_angular_speed: 0.6     # rad/s, same limit for every controller
+    horizontal_fov: 1.085595   # rad, Waffle Pi camera
+
+    # Supervision (wall = monotonic clock, others = ROS time)
+    watchdog: 0.5              # s wall, perception and teleop silence
+    max_observation_age: 0.5   # s
+    acquire_frames: 8
+    acquire_time: 0.25         # s
+    loss_frames: 3
+    recovery_timeout: 5.0      # s wall
+    align_enter: 0.05
+    align_time: 0.5            # s
+    align_exit: 0.15
+    hold_area: 0.035           # image fraction; proximity criterion, not a distance
+    hold_release: 0.7
+    approach_speed: 0.12       # m/s
+
+    # Frozen after tuning, before the evaluation trials (docs/experiments.md)
+    p: {kp: 2.2}
+    pd: {kp: 2.2, kd: 0.2, tau: 0.1}
+    smc: {lam: 2.0, k: 0.6, phi: 0.37}

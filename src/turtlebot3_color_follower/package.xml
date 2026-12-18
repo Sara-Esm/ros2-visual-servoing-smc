@@ -1,23 +1,35 @@
 <?xml version="1.0"?>
 <package format="3">
   <name>turtlebot3_color_follower</name>
-  <version>0.1.0</version>
-  <description>Color-based follower for TurtleBot3 using ROS 2 and OpenCV</description>
-  <maintainer email="you@example.com">Your Name</maintainer>
+  <version>3.0.0</version>
+  <description>Shared autonomy and visual servoing for TurtleBot3 with P, PD and sliding mode control.</description>
+  <maintainer email="68889027+Sara-Esm@users.noreply.github.com">Sara Esmaeili</maintainer>
   <license>MIT</license>
+  <url type="repository">https://github.com/Sara-Esm/ros2-visual-servoing-smc</url>
 
-  <buildtool_depend>ament_python</buildtool_depend>
+  <depend>rclpy</depend>
+  <depend>builtin_interfaces</depend>
+  <depend>geometry_msgs</depend>
+  <depend>rcl_interfaces</depend>
+  <depend>rosgraph_msgs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>std_srvs</depend>
+  <depend>cv_bridge</depend>
+  <depend>visual_servo_interfaces</depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-opencv</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>gazebo_msgs</exec_depend>
+  <exec_depend>gazebo_ros</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>turtlebot3_gazebo</exec_depend>
+  <exec_depend>python3-matplotlib</exec_depend>
 
-  <exec_depend>rclpy</exec_depend>
-  <exec_depend>sensor_msgs</exec_depend>
-  <exec_depend>geometry_msgs</exec_depend>
-  <exec_depend>cv_bridge</exec_depend>
-  <exec_depend>image_transport</exec_depend>
+  <test_depend>python3-pytest</test_depend>
+  <test_depend>python3-yaml</test_depend>
 
-  <test_depend>ament_lint_auto</test_depend>
-  <test_depend>ament_lint_common</test_depend>
-
-  <export>
-    <build_type>ament_python</build_type>
-  </export>
+  <export><build_type>ament_python</build_type></export>
 </package>
