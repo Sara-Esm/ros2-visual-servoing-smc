@@ -1,0 +1,10 @@
+ok   w x5: drives, bricks in view, no takeover                  WAITING     v=+0.100 w=-0.000 x=-4.43 y=0.65
+ok   a x3: turns, target appears, takeover                      ALIGNING    v=+0.099 w=+0.299 x=-4.22 y=0.82
+ok   approach                                                   APPROACHING v=-0.000 w=+0.021 x=-4.22 y=0.83
+ok   hold                                                       HOLDING     v=+0.120 w=-0.000 x=-4.17 y=3.52
+ok   stationary while holding                                   HOLDING     v=+0.000 w=-0.000 x=-4.17 y=3.53
+ok   m: manual, no leftover motion                              MANUAL      v=+0.000 w=-0.000 x=-4.17 y=3.53
+ok   x x5: reverses, target visible, no takeover                MANUAL      v=-0.100 w=-0.000 x=-4.18 y=3.10
+ok   s: stops                                                   MANUAL      v=-0.000 w=-0.000 x=-4.18 y=3.09
+ok   e: autonomy resumes                                        APPROACHING v=+0.068 w=+0.001 x=-4.18 y=3.10
+ok   SIGINT to visual_servo while driving: robot stops          APPROACHING v=+0.000 w=-0.000 x=-4.18 y=3.11
