@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<!-- The TurtleBot3 house (model from turtlebot3_gazebo, ROBOTIS, Apache-2.0) with the
+     same physics settings as turtlebot3_house.world, plus the gazebo_ros_state plugin,
+     which provides simulator ground truth and repeatable pose resets. -->
+<sdf version="1.6">
+  <world name="default">
+    <include><uri>model://ground_plane</uri></include>
+    <include><uri>model://sun</uri></include>
+    <scene><shadows>false</shadows></scene>
+    <gui fullscreen="0">
+      <camera name="user_camera">
+        <pose>-2.5 -3.5 7.5 0 0.85 1.57</pose>
+      </camera>
+    </gui>
+    <physics type="ode">
+      <real_time_update_rate>1000.0</real_time_update_rate>
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <ode>
+        <solver><type>quick</type><iters>150</iters><sor>1.4</sor></solver>
+        <constraints>
+          <cfm>0.00001</cfm><erp>0.2</erp>
+          <contact_max_correcting_vel>2000</contact_max_correcting_vel>
+          <contact_surface_layer>0.01</contact_surface_layer>
+        </constraints>
+      </ode>
+    </physics>
+    <model name="turtlebot3_house">
+      <static>1</static>
+      <include><uri>model://turtlebot3_house</uri></include>
+    </model>
+    <plugin name="gazebo_ros_state" filename="libgazebo_ros_state.so">
+      <ros><namespace>/gazebo</namespace></ros>
+      <update_rate>30.0</update_rate>
+    </plugin>
+  </world>
+</sdf>
